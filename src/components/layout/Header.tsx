@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SearchBar from "./SearchBar";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { SettingsModal } from "@/components/SettingsModal";
@@ -35,6 +36,7 @@ import {
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
   const location = useLocation();
   const { logout, isAuthenticated, isClerkUser, userRole } = useAuth();
   const { signOut } = useClerk();
@@ -64,7 +66,6 @@ export function Header() {
   const resourcesItems = [
     { name: "Government Schemes", path: "/government-schemes", icon: Users },
     { name: "community", path: "/community", icon: Cloud },
-    { name: "Crops & Hybrids", path: "/hybrid", icon: Leaf },
     { name: "News & Blogs", path: "/blogs", icon: MessageCircle },
   ];
 
@@ -83,7 +84,7 @@ export function Header() {
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-3 group">
               <img 
-                src="/lovable-uploads/345f8267-8b61-4c2c-b264-7abf3d231463.png" 
+                src="/lovable-uploads/agri-logo.png" 
                 alt="AgriSmart Logo" 
                 className="w-10 h-10 object-contain group-hover:scale-105 transition-transform"
               />
@@ -175,9 +176,10 @@ export function Header() {
             {/* Right Actions */}
             <div className="flex items-center space-x-3">
               {/* Search Button */}
-              <Button variant="ghost" size="icon" className="hidden md:flex">
+              <Button variant="ghost" size="icon" className="hidden md:flex" onClick={() => setShowSearch(true)}>
                 <Search className="h-4 w-4" />
               </Button>
+              {showSearch && <SearchBar onClose={() => setShowSearch(false)} />}
               
               {/* Notifications */}
               <DropdownMenu>

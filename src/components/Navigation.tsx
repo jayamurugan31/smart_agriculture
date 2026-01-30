@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 
 export function Navigation() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const location = useLocation();
   // const { t } = useLanguage();
 
@@ -38,10 +38,9 @@ export function Navigation() {
 
   const navItems = [
     { name: "Home", path: "/", icon: Home },
-    { name: "Marketplace", path: "/buy", icon: ShoppingCart },
+    { name: "Market Analysis", path: "/market-analysis", icon: TrendingUp },
     { name: "Community", path: "/community", icon: Users },
-    { name: "Weather", path: "/weather", icon: Cloud }, 
-    { name: "", path: "/user-profile", icon: User }, 
+    { name: "Profile", path: "/user-profile", icon: User },
   ];
 
   const diagnoseItems = [
@@ -52,7 +51,6 @@ export function Navigation() {
   const moreItems = [
     { name: "Recommendations", path: "/recommendations", icon: Sparkles },
     { name: "Market Analysis", path: "/market-analysis", icon: TrendingUp },
-    { name: "Crops & Hybrids", path: "/crops-hybrid", icon: Leaf },
     { name: "Government Schemes", path: "/government-schemes", icon: Users },
     { name: "Seller Panel", path: "/seller-panel", icon: ShoppingCart },
     { name: "News & Blogs", path: "/blogs", icon: MessageCircle },
@@ -69,7 +67,7 @@ export function Navigation() {
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-3">
               <img 
-                src="/lovable-uploads/345f8267-8b61-4c2c-b264-7abf3d231463.png" 
+                src="/lovable-uploads/agri-logo.png" 
                 alt="AgriSmart Logo" 
                 className="w-10 h-10 object-contain"
               />
@@ -160,96 +158,51 @@ export function Navigation() {
       </nav>
 
       {/* Mobile Bottom Navigation */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border shadow-elegant z-50">
-        <div className="flex justify-around items-center py-2">
-          {navItems.slice(0, 3).map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`flex flex-col items-center space-y-1 p-2 rounded-md min-w-[60px] ${
-                isActive(item.path)
-                  ? "text-primary"
-                  : "text-muted-foreground"
-              }`}
-            >
-              <item.icon className="h-5 w-5" />
-              {item.name && <span className="text-xs font-medium">{item.name}</span>}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-800 shadow-elegant z-50 rounded-t-xl" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        <div className="relative flex items-center justify-between h-16 px-6">
+          {/* Left icons: Home, Market Analysis */}
+          <div className="flex items-center gap-8">
+            <Link to="/" className={`flex items-center justify-center ${isActive('/') ? 'text-primary bg-slate-800 rounded-full p-2' : 'text-muted-foreground'}`}>
+              <Home className="h-7 w-7" />
             </Link>
-          ))}
-          
-          {/* Mobile Diagnose Button */}
+
+            <Link to="/market-analysis" className={`flex items-center justify-center ${isActive('/market-analysis') ? 'text-primary bg-slate-800 rounded-full p-2' : 'text-muted-foreground'}`}>
+              <TrendingUp className="h-7 w-7" />
+            </Link>
+          </div>
+
+          {/* Center FAB Diagnose */}
           <Link
             to="/diagnose"
-            className={`flex flex-col items-center space-y-1 p-2 rounded-md min-w-[60px] ${
-              isActive("/diagnose") || isActive("/hybrid")
-                ? "text-primary"
-                : "text-muted-foreground"
+            aria-label="Diagnose"
+            className={`absolute -top-7 left-1/2 transform -translate-x-1/2 bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center shadow-xl border-4 border-slate-900 ${
+              isActive('/diagnose') || isActive('/hybrid') ? 'ring-2 ring-green-200' : ''
             }`}
           >
-            <Camera className="h-5 w-5" />
-            <span className="text-xs font-medium">Diagnose</span>
+            <Camera className="h-8 w-8" />
           </Link>
-          {navItems.slice(3, 5).map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`flex flex-col items-center space-y-1 p-2 rounded-md min-w-[60px] ${
-                isActive(item.path)
-                  ? "text-primary"
-                  : "text-muted-foreground"
-              }`}
-            >
-              <item.icon className="h-5 w-5" />
+
+          {/* Right icons: Community, Profile */}
+          <div className="flex items-center gap-8">
+            <Link to="/community" className={`flex items-center justify-center ${isActive('/community') ? 'text-primary bg-slate-800 rounded-full p-2' : 'text-muted-foreground'}`}>
+              <Users className="h-7 w-7" />
             </Link>
-          ))}
-          
-          {/* More Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="flex flex-col items-center space-y-1 p-2 rounded-md min-w-[60px] text-muted-foreground"
-          >
-            <Menu className="h-5 w-5" />
-            <span className="text-xs font-medium">More</span>
-          </button>
+
+            <Link to="/user-profile" className={`flex items-center justify-center ${isActive('/user-profile') ? 'text-primary bg-slate-800 rounded-full p-2' : 'text-muted-foreground'}`}>
+              <User className="h-7 w-7" />
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* Mobile More Menu Overlay */}
-      {isMenuOpen && (
-        <div className="md:hidden fixed inset-0 bg-background/80 backdrop-blur-sm z-40">
-          <div className="fixed bottom-16 left-0 right-0 bg-card border-t border-border rounded-t-2xl p-6">
-            <div className="grid grid-cols-2 gap-4">
-              {/* Add Hybrid Breeding to mobile more menu */}
-              <Link
-                to="/hybrid"
-                onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 p-3 rounded-lg hover:bg-accent transition-colors"
-              >
-                <Leaf className="h-5 w-5 text-primary" />
-                <span className="text-sm font-medium">Hybrid Breeding</span>
-              </Link>
-              {moreItems.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center space-x-3 p-3 rounded-lg hover:bg-accent transition-colors"
-                >
-                  <item.icon className="h-5 w-5 text-primary" />
-                  <span className="text-sm font-medium">{item.name}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+
 
       {/* Mobile Top Bar */}
       <div className="md:hidden bg-card border-b border-border shadow-sm sticky top-0 z-30">
         <div className="flex justify-between items-center h-14 px-4">
           <Link to="/" className="flex items-center space-x-3">
             <img 
-              src="/lovable-uploads/345f8267-8b61-4c2c-b264-7abf3d231463.png" 
+              src="/lovable-uploads/agri-logo.png" 
               alt="AgriSmart Logo" 
               className="w-8 h-8 object-contain"
             />
